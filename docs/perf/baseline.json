@@ -1,0 +1,113 @@
+{
+  "label": "baseline-v0.4.0",
+  "environment": "VM (not a phone): loopback, page cache warm",
+  "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "binary": "/home/hatch/workspace/nodeva/engine/target/release/nodeva-engine",
+  "binary_bytes": 1803864,
+  "extra_args": [],
+  "unix_time": 1798474397,
+  "startup_to_health_ms": [
+    66.6,
+    85.78,
+    80.17
+  ],
+  "main_startup_ms": 59.18,
+  "idle": {
+    "rss_bytes": 24215552,
+    "threads": 4,
+    "open_fds": 10,
+    "cpu_secs": 0.11
+  },
+  "diagnostics_http_status": 404,
+  "download": {
+    "bytes": 268435456,
+    "secs": 0.0975,
+    "mib_per_sec": 2626.18,
+    "peak": {
+      "rss_bytes": 24453120,
+      "threads": 6,
+      "open_fds": 12
+    },
+    "cpu_secs_delta": 0.14
+  },
+  "after_download": {
+    "rss_bytes": 24453120,
+    "threads": 6,
+    "open_fds": 10,
+    "cpu_secs": 0.25
+  },
+  "sync": {
+    "small_2000x4KiB": {
+      "files": 2000,
+      "file_bytes": 4096,
+      "total_bytes": 8192000,
+      "secs": 19.3099,
+      "mib_per_sec": 0.4,
+      "run_status": "ok",
+      "added": 2000,
+      "errors": 0,
+      "dst_files": 2000,
+      "peak": {
+        "rss_bytes": 27066368,
+        "threads": 6,
+        "open_fds": 13
+      },
+      "messages": [],
+      "cpu_secs_delta": 1.75
+    },
+    "medium_200x256KiB": {
+      "files": 200,
+      "file_bytes": 262144,
+      "total_bytes": 52428800,
+      "secs": 3.7848,
+      "mib_per_sec": 13.21,
+      "run_status": "ok",
+      "added": 200,
+      "errors": 0,
+      "dst_files": 200,
+      "peak": {
+        "rss_bytes": 27066368,
+        "threads": 5,
+        "open_fds": 13
+      },
+      "messages": [],
+      "cpu_secs_delta": 1.07
+    },
+    "large_4x32MiB": {
+      "files": 4,
+      "file_bytes": 33554432,
+      "total_bytes": 134217728,
+      "secs": 2.4113,
+      "mib_per_sec": 53.08,
+      "run_status": "ok",
+      "added": 4,
+      "errors": 0,
+      "dst_files": 4,
+      "peak": {
+        "rss_bytes": 27070464,
+        "threads": 5,
+        "open_fds": 13
+      },
+      "messages": [],
+      "cpu_secs_delta": 2.26
+    }
+  },
+  "final": {
+    "rss_bytes": 27070464,
+    "threads": 5,
+    "open_fds": 10,
+    "cpu_secs": 5.33
+  },
+  "sizes": {
+    "apk_bytes": 4392693,
+    "so_bytes": {
+      "arm64-v8a": 2148800,
+      "armeabi-v7a": 1377180,
+      "x86_64": 2542512
+    },
+    "standalone_binary_bytes": 1803864
+  },
+  "cargo_tree_unique_normal": 71
+}

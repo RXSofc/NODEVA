@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nodeva.app"
+    android:versionCode="16"
+    android:versionName="1.0.0-rc.10">
+
+    <!-- Serve HTTP on the local network (only after user enables LAN;
+         default bind is loopback). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Show local IP / interface state on the Network screen. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Foreground service while the server runs, with visible Stop action. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Persistent server notification (runtime-requested on Android 13+;
+         install-time on older versions). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Optional, only if the user enables "Keep CPU awake" in Settings. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Opt-in auto-start after reboot (toggle default OFF; receiver
+         does nothing unless the user enabled it). Also covers app
+         update restarts via MY_PACKAGE_REPLACED. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Deliberately NO REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: the
+         battery guidance opens the official system settings page
+         and the user decides there. -->
+    <!-- Deliberately NO storage permission, also in Phase 2: files live
+         in the app sandbox shared folder plus folders the user explicitly
+         picks via ACTION_OPEN_DOCUMENT_TREE (SAF persistable grants).
+         SAF needs no manifest permission. -->
+
+    <!-- minSdk 23 (Android 6.0): floor set by Android Keystore
+         AES-GCM secret storage (API 23). Newer APIs (notification
+         channels 26, FGS type 29, thermal 29, POST_NOTIFICATIONS 33)
+         are runtime-guarded with fallbacks; see Compat.kt. The
+         native engine library must be linked at API 23 for the APK
+         to actually run on Android 6/7 - see scripts/build-release.sh
+         (NODEVA_NATIVE_API) and docs/USER-GUIDE.md. -->
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+
+    <application
+        android:label="NODEVA"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:debuggable="false"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.Nodeva">
+        <!-- usesCleartextTraffic="true", honestly: the LAN web admin
+             is plain HTTP on the local network by default (no public
+             CA issues certificates for a phone LAN IP). Auth is still
+             required except for explicitly-public websites. IF the
+             engine provides an HTTPS option, enabling it is opt-in
+             and this flag stays for the HTTP listener / loopback
+             diagnostics; do not read this flag as "TLS is
+             available". Never expose this server to the internet
+             (no port forwarding). -->
+        <!-- allowBackup="false": config + Keystore-encrypted password
+             hash never leave via Android cloud/device backup. The
+             supported path is Settings > Backup & restore. -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".ServerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Not directBootAware: config/Keystore are credential-
+             encrypted, so auto-start runs after first unlock. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

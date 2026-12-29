@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>NODEVA — Home Server</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20108%20108%27%3E%3Crect%20width%3D%27108%27%20height%3D%27108%27%20rx%3D%2724%27%20fill%3D%27%230D1B2A%27%2F%3E%3Cpath%20d%3D%27M27%2030%20L40%2041%20M81%2078%20L68%2067%27%20stroke%3D%27%23415A77%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2728%27%20r%3D%273.6%27%20fill%3D%27%23D4C4A8%27%2F%3E%3Ccircle%20cx%3D%2783%27%20cy%3D%2780%27%20r%3D%273.6%27%20fill%3D%27%23D4C4A8%27%2F%3E%3Crect%20x%3D%2734%27%20y%3D%2722%27%20width%3D%2740%27%20height%3D%2764%27%20rx%3D%2710%27%20fill%3D%27%231B263B%27%20stroke%3D%27%23F4F1DE%27%20stroke-width%3D%274.6%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2729%27%20r%3D%271.9%27%20fill%3D%27%23415A77%27%2F%3E%3Cpath%20d%3D%27M45%2068%20L45%2042%20L63%2068%20L63%2042%27%20fill%3D%27none%27%20stroke%3D%27%23778D7A%27%20stroke-width%3D%273.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2768%27%20r%3D%274%27%20fill%3D%27%23F4F1DE%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2742%27%20r%3D%274%27%20fill%3D%27%23F4F1DE%27%2F%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2768%27%20r%3D%274%27%20fill%3D%27%23F4F1DE%27%2F%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2742%27%20r%3D%274%27%20fill%3D%27%23F4F1DE%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2755%27%20r%3D%274.2%27%20fill%3D%27%23778D7A%27%20stroke%3D%27%23D4C4A8%27%20stroke-width%3D%271.6%27%2F%3E%3Crect%20x%3D%2747%27%20y%3D%2776%27%20width%3D%2714%27%20height%3D%273.5%27%20rx%3D%271.75%27%20fill%3D%27%23D4C4A8%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/assets/nodeva.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><svg class="brand-mark" role="img" aria-label="NODEVA logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'><rect width='108' height='108' rx='24' fill='#0D1B2A'/><path d='M27 30 L40 41 M81 78 L68 67' stroke='#415A77' stroke-width='2.6' stroke-linecap='round'/><circle cx='25' cy='28' r='3.6' fill='#D4C4A8'/><circle cx='83' cy='80' r='3.6' fill='#D4C4A8'/><rect x='34' y='22' width='40' height='64' rx='10' fill='#1B263B' stroke='#F4F1DE' stroke-width='4.6'/><circle cx='54' cy='29' r='1.9' fill='#415A77'/><path d='M45 68 L45 42 L63 68 L63 42' fill='none' stroke='#778D7A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><circle cx='45' cy='68' r='4' fill='#F4F1DE'/><circle cx='45' cy='42' r='4' fill='#F4F1DE'/><circle cx='63' cy='68' r='4' fill='#F4F1DE'/><circle cx='63' cy='42' r='4' fill='#F4F1DE'/><circle cx='54' cy='55' r='4.2' fill='#778D7A' stroke='#D4C4A8' stroke-width='1.6'/><rect x='47' y='76' width='14' height='3.5' rx='1.75' fill='#D4C4A8'/></svg><span class="brand-text">NODEVA<span class="brand-sub">YOUR OLD PHONE. YOUR OWN INFRASTRUCTURE.</span></span></div>
+  <div class="topbar-right">
+    <span id="server-state" class="state-dot" role="img" aria-label="server state unknown"></span>
+    <span id="server-meta" class="mono dim"></span>
+    <span id="session-user" class="mono dim"></span>
+    <button id="theme-btn" class="btn btn-ghost" type="button" aria-label="Toggle color theme">Theme: auto</button>
+    <button id="logout-btn" class="btn btn-ghost" type="button" hidden>Log out</button>
+  </div>
+</header>
+
+<main>
+  <section id="login-view" class="panel narrow" aria-labelledby="login-title">
+    <h1 id="login-title">Sign in</h1>
+    <p class="dim">This server runs on your own phone. Sign in with the admin account created during setup.</p>
+    <form id="login-form">
+      <label for="login-user">Username</label>
+      <input id="login-user" name="username" autocomplete="username" value="admin" required>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit" id="login-submit">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <div class="status-strip mono" id="status-strip" aria-label="Server status">Loading status…</div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" id="tabbtn-overview" aria-controls="tab-overview" aria-selected="true" data-tab="overview">Overview</button>
+      <button type="button" role="tab" id="tabbtn-files" aria-controls="tab-files" aria-selected="false" tabindex="-1" data-tab="files">Files</button>
+      <button type="button" role="tab" id="tabbtn-services" aria-controls="tab-services" aria-selected="false" tabindex="-1" data-tab="services">Services</button>
+      <button type="button" role="tab" id="tabbtn-websites" aria-controls="tab-websites" aria-selected="false" tabindex="-1" data-tab="websites">Websites</button>
+      <button type="button" role="tab" id="tabbtn-media" aria-controls="tab-media" aria-selected="false" tabindex="-1" data-tab="media">Media</button>
+      <button type="button" role="tab" id="tabbtn-cloud" aria-controls="tab-cloud" aria-selected="false" tabindex="-1" data-tab="cloud">Cloud</button>
+      <button type="button" role="tab" id="tabbtn-diagnostics" aria-controls="tab-diagnostics" aria-selected="false" tabindex="-1" data-tab="diagnostics">Diagnostics</button>
+    </nav>
+
+    <section id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview">
+      <h2>Engine load — live</h2>
+      <div class="chart-well">
+        <canvas id="overview-chart" role="img" aria-label="Live engine load chart: active connections and active transfers per refresh"></canvas>
+        <div class="chart-legend"><span><span class="swatch" style="background:var(--green)"></span>Active connections <strong id="overview-chart-conn">n/a</strong></span><span><span class="swatch" style="background:var(--steel)"></span>Active transfers <strong id="overview-chart-transfers">n/a</strong></span></div>
+        <p class="chart-note">Real engine counters from diagnostics/status, one point per refresh while this tab is open. Device CPU/RAM is measured in the Android app; the engine does not report it, so it is not charted here.</p>
+      </div>
+<h2>Services</h2>
+      <ul id="overview-services" class="service-list"></ul>
+      <p id="overview-services-empty" class="dim" hidden>Service state unavailable.</p>
+      <h2>Connection</h2>
+      <dl id="overview-connection" class="kv-list"></dl>
+      <h2>Configuration</h2>
+      <dl id="overview-config" class="kv-list"></dl>
+    <section aria-labelledby="transfers-title">
+      <h2 id="transfers-title">Transfers</h2>
+      <p id="transfers-empty" class="dim">No transfers.</p>
+      <ul id="transfer-list" class="transfer-list"></ul>
+    </section>
+
+    <section aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity</h2>
+      <div class="table-wrap">
+        <table class="logs"><tbody id="logs-body"></tbody></table>
+      </div>
+    </section>
+    </section>
+
+    <section id="tab-services" role="tabpanel" aria-labelledby="tabbtn-services" hidden>
+      <h2>Service manager</h2>
+      <p class="dim">Start/stop applies immediately and is saved for the next server start. Disabled services consume nothing.</p>
+      <ul id="service-list" class="service-list"></ul>
+      <p id="services-empty" class="dim" hidden>No services reported by the engine.</p>
+      <p id="services-error" class="error" role="alert"></p>
+      <button id="services-refresh-btn" class="btn" type="button">Refresh services</button>
+    </section>
+
+    <section id="tab-websites" role="tabpanel" aria-labelledby="tabbtn-websites" hidden>
+      <h2>Websites</h2>
+      <p class="dim">Static sites at <span class="mono">/sites/{slug}/</span>. A site needs login unless marked public — public sites are the only content served without login. Sites backed by a picked Android folder (SAF) are added from the NODEVA app on the phone; this form can only register a folder path that already exists on the phone (for example inside the shared sandbox).</p>
+      <ul id="site-list" class="service-list"></ul>
+      <p id="sites-empty" class="dim" hidden>No websites yet.</p>
+      <p id="sites-error" class="error" role="alert"></p>
+      <form id="site-form" class="site-form" aria-labelledby="site-form-title">
+        <h2 id="site-form-title">Add website (existing path)</h2>
+        <input id="site-id" type="hidden">
+        <div class="form-grid">
+          <div>
+            <label for="site-name">Name</label>
+            <input id="site-name" type="text" autocomplete="off" required>
+          </div>
+          <div>
+            <label for="site-slug">Slug (a-z, 0-9, hyphens)</label>
+            <input id="site-slug" type="text" autocomplete="off" pattern="[a-z0-9][a-z0-9-]*" required>
+          </div>
+          <div class="form-wide">
+            <label for="site-path">Folder path on the phone</label>
+            <input id="site-path" type="text" autocomplete="off" placeholder="/storage/emulated/0/Android/data/com.nodeva.app/files/shared/www">
+          </div>
+        </div>
+        <p class="dim" id="site-path-hint">Required for a new site. When editing a picked-folder (SAF) site, leave this empty — its folder can only be changed in the Android app.</p>
+        <div class="check-row">
+          <label class="check-label"><input id="site-enabled" type="checkbox" checked> Enabled</label>
+          <label class="check-label"><input id="site-public" type="checkbox"> Public (no login)</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-inline" type="submit" id="site-submit">Add website</button>
+          <button class="btn" type="button" id="site-cancel-edit" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tab-media" role="tabpanel" aria-labelledby="tabbtn-media" hidden>
+      <h2>Media library</h2>
+      <p class="dim">Direct play only — no transcoding. If a file does not play, this browser does not support its codec; download it instead. Media folders are added in the Android app and are always read-only.</p>
+      <div class="controls">
+        <div class="search-box">
+          <label class="inline-label" for="media-search">Search</label>
+          <input id="media-search" type="search" placeholder="Filter media by name" autocomplete="off">
+        </div>
+        <div class="sort-box">
+          <label class="inline-label" for="media-type">Type</label>
+          <select id="media-type" aria-label="Filter media by type">
+            <option value="">All</option>
+            <option value="audio">Audio</option>
+            <option value="video">Video</option>
+            <option value="image">Image</option>
+          </select>
+          <label class="inline-label" for="media-sort">Sort</label>
+          <select id="media-sort" aria-label="Sort media by">
+            <option value="name">Name</option>
+            <option value="size">Size</option>
+            <option value="modified">Modified</option>
+          </select>
+        </div>
+      </div>
+      <div id="media-player" class="media-player" hidden>
+        <p class="media-now mono" id="media-now"></p>
+        <div id="media-stage"></div>
+        <p id="media-codec-error" class="error" role="alert"></p>
+        <div class="form-actions">
+          <a id="media-download" class="btn" href="#" download>Download this file</a>
+          <button id="media-close" class="btn" type="button">Close player</button>
+        </div>
+      </div>
+      <p id="media-count" class="mono dim" aria-live="polite"></p>
+      <ul id="media-list" class="media-list"></ul>
+      <p id="media-empty" class="dim" hidden>No media found. Add a media folder in the Android app, or copy audio/video/images into the shared folder.</p>
+      <p id="media-error" class="error" role="alert"></p>
+    </section>
+
+
+    <section id="tab-cloud" role="tabpanel" aria-labelledby="tabbtn-cloud" hidden>
+      <h2>Personal Cloud</h2>
+      <p class="dim">Sync pairs between folders already shared with NODEVA on the phone. This browser does not sync its own folders — it only manages pairs on the phone. Conflicts are never silently overwritten, and deletions need a dry-run preview plus explicit confirmation. New shared folders are added in the Android app.</p>
+      <dl id="cloud-overview" class="kv-list"></dl>
+      <p id="cloud-error" class="error" role="alert"></p>
+      <div class="form-actions">
+        <button id="cloud-pause-btn" class="btn" type="button">Pause all sync</button>
+        <button id="cloud-refresh-btn" class="btn" type="button">Refresh</button>
+      </div>
+      <div id="cloud-runs" aria-live="polite"></div>
+      <h2>Sync pairs</h2>
+      <ul id="pair-list" class="service-list"></ul>
+      <p id="pairs-empty" class="dim" hidden>No sync pairs yet.</p>
+      <form id="pair-form" class="site-form" aria-labelledby="pair-form-title">
+        <h2 id="pair-form-title">New sync pair</h2>
+        <input id="pair-id" type="hidden">
+        <div class="form-grid">
+          <div>
+            <label for="pair-name">Name</label>
+            <input id="pair-name" type="text" autocomplete="off" required maxlength="200">
+          </div>
+          <div>
+            <label for="pair-source">Source folder (A)</label>
+            <select id="pair-source" required></select>
+          </div>
+          <div>
+            <label for="pair-dest">Destination folder (B)</label>
+            <select id="pair-dest" required></select>
+          </div>
+          <div>
+            <label for="pair-direction">Direction</label>
+            <select id="pair-direction">
+              <option value="to_nodeva">A to B</option>
+              <option value="from_nodeva">B to A</option>
+              <option value="two_way">Two-way</option>
+            </select>
+          </div>
+          <div>
+            <label for="pair-conflict">On conflict</label>
+            <select id="pair-conflict">
+              <option value="ask">Ask me (default)</option>
+              <option value="keep_local">Keep A</option>
+              <option value="keep_remote">Keep B</option>
+              <option value="keep_both">Keep both copies</option>
+              <option value="newest">Newest wins</option>
+            </select>
+          </div>
+          <div>
+            <label for="pair-deletion">Deletions</label>
+            <select id="pair-deletion">
+              <option value="never">Never delete (default)</option>
+              <option value="propagate">Propagate deletions</option>
+            </select>
+          </div>
+          <div>
+            <label for="pair-network">Network requirement</label>
+            <select id="pair-network">
+              <option value="wifi_only">Wi-Fi only</option>
+              <option value="unmetered" selected>Unmetered only</option>
+              <option value="any">Any network</option>
+              <option value="local_only">Local only</option>
+            </select>
+          </div>
+          <div>
+            <label for="pair-schedule">Schedule</label>
+            <select id="pair-schedule">
+              <option value="manual">Manual only</option>
+              <option value="30m">Every 30 minutes</option>
+              <option value="1h">Every hour</option>
+              <option value="6h">Every 6 hours</option>
+              <option value="daily">Daily</option>
+            </select>
+          </div>
+        </div>
+        <p class="error" id="pair-deletion-warning" hidden>Warning: with deletion propagation, files deleted on one side are deleted on the other during a confirmed sync. Scheduled syncs never delete.</p>
+        <div class="check-row">
+          <label class="check-label"><input id="pair-enabled" type="checkbox" checked> Enabled</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-inline" type="submit" id="pair-submit">Create pair</button>
+          <button class="btn" type="button" id="pair-cancel-edit" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div id="cloud-plan" aria-live="polite"></div>
+      <h2>Conflicts</h2>
+      <ul id="conflict-list" class="service-list"></ul>
+      <p id="conflicts-empty" class="dim" hidden>No pending conflicts.</p>
+      <h2>Activity</h2>
+      <ul id="history-list" class="service-list"></ul>
+      <p id="history-empty" class="dim" hidden>No sync runs yet.</p>
+    </section>
+
+
+    <section id="tab-diagnostics" role="tabpanel" aria-labelledby="tabbtn-diagnostics" hidden>
+      <div class="diag-head">
+        <h2>Diagnostics</h2>
+        <span id="diag-lite-badge" class="service-state warn" hidden>Lite Mode</span>
+      </div>
+      <p class="dim">Measured by the engine. Anything it cannot measure shows as n/a, never an invented number. Per-service RAM is not shown: services share one engine process, so splitting it would be a guess. This tab refreshes only while it is open and the page is visible.</p>
+      <p id="diag-thermal-warning" class="diag-warning" role="alert" hidden></p>
+      <p id="diag-error" class="error" role="alert"></p>
+      <h2>Engine load — live</h2>
+      <div class="chart-well">
+        <canvas id="diag-chart" role="img" aria-label="Live engine load chart: active connections and active transfers per refresh"></canvas>
+        <div class="chart-legend"><span><span class="swatch" style="background:var(--green)"></span>Active connections <strong id="diag-chart-conn">n/a</strong></span><span><span class="swatch" style="background:var(--steel)"></span>Active transfers <strong id="diag-chart-transfers">n/a</strong></span></div>
+        <p class="chart-note">Real engine counters from diagnostics/status, one point per refresh while this tab is open. Device CPU/RAM is measured in the Android app; the engine does not report it, so it is not charted here.</p>
+      </div>
+<h2>Engine — measured</h2>
+      <dl id="diag-engine" class="kv-list"></dl>
+      <h2>Load — measured</h2>
+      <dl id="diag-load" class="kv-list"></dl>
+      <h2>Engine process — measured</h2>
+      <dl id="diag-process" class="kv-list"></dl>
+      <h2>Thumbnail cache — measured</h2>
+      <dl id="diag-cache" class="kv-list"></dl>
+      <h2>Thermal — measured</h2>
+      <dl id="diag-thermal" class="kv-list"></dl>
+      <p class="dim" id="diag-meta" aria-live="polite"></p>
+      <div class="form-actions">
+        <button id="diag-refresh-btn" class="btn" type="button">Refresh now</button>
+      </div>
+    </section>
+
+    <section id="tab-files" role="tabpanel" aria-labelledby="tabbtn-files" hidden>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label class="inline-label" for="root-select">Root</label>
+        <select id="root-select" aria-label="Select storage root">
+          <option value="">All roots</option>
+        </select>
+        <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+      </div>
+      <div class="toolbar-actions">
+        <label class="btn" id="upload-label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          Upload<input id="upload-input" class="sr-only" type="file" multiple aria-label="Choose files to upload">
+        </label>
+        <button id="mkdir-btn" class="btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg>
+          New folder
+        </button>
+        <button id="refresh-btn" class="btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <label class="inline-label" for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="Filter by name in this folder" autocomplete="off">
+        <button id="search-clear" class="btn btn-ghost" type="button" hidden>Clear</button>
+      </div>
+      <div class="sort-box">
+        <label class="inline-label" for="sort-select">Sort</label>
+        <select id="sort-select" aria-label="Sort files by">
+          <option value="name">Name</option>
+          <option value="size">Size</option>
+          <option value="modified">Modified</option>
+        </select>
+        <button id="order-btn" class="btn" type="button" aria-label="Toggle sort order">Ascending</button>
+      </div>
+    </div>
+
+    <div id="drop-zone" class="drop-zone">
+      <div id="drop-overlay" class="drop-overlay" hidden>Drop files to upload here</div>
+      <div class="table-wrap">
+        <table class="files" id="files-table">
+          <thead>
+            <tr>
+              <th scope="col" id="th-name"><button type="button" class="th-btn" data-sort="name">Name <span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" id="th-size"><button type="button" class="th-btn" data-sort="size">Size <span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-type">Type</th>
+              <th scope="col" class="col-modified" id="th-modified"><button type="button" class="th-btn" data-sort="modified">Modified <span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th scope="col" class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="files-body"></tbody>
+        </table>
+      </div>
+      <p id="files-loading" class="dim" hidden>Loading…</p>
+      <p id="files-empty" class="dim" hidden>This folder is empty.</p>
+      <p id="files-error" class="error" role="alert"></p>
+      <div class="pagination">
+        <span id="page-info" class="mono dim" aria-live="polite"></span>
+        <button id="load-more-btn" class="btn" type="button" hidden>Load more</button>
+      </div>
+      <p class="dim drop-hint" id="drop-hint">Tip: on desktop you can drag &amp; drop files onto this list to upload.</p>
+    </div>
+
+    <section aria-labelledby="uploads-title" id="uploads-section" hidden>
+      <h2 id="uploads-title">Uploads</h2>
+      <ul id="upload-list" class="transfer-list"></ul>
+    </section>
+
+    </section>
+  </section>
+</main>
+
+<dialog id="prompt-dialog" aria-labelledby="prompt-title">
+  <form method="dialog" id="prompt-form">
+    <h2 id="prompt-title" class="dialog-title">Name</h2>
+    <p id="prompt-text" class="dim"></p>
+    <label for="prompt-input" id="prompt-label">Name</label>
+    <input id="prompt-input" type="text" autocomplete="off">
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="prompt-cancel">Cancel</button>
+      <button class="btn btn-primary btn-inline" type="submit" id="prompt-ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title" class="dialog-title">Confirm</h2>
+  <p id="confirm-text"></p>
+  <div class="dialog-actions">
+    <button class="btn" type="button" id="confirm-cancel">Cancel</button>
+    <button class="btn btn-danger" type="button" id="confirm-ok">Delete</button>
+  </div>
+</dialog>
+
+<dialog id="target-dialog" aria-labelledby="target-title">
+  <h2 id="target-title" class="dialog-title">Choose destination</h2>
+  <p id="target-text" class="dim"></p>
+  <ul id="target-list" class="target-list"></ul>
+  <p id="target-empty" class="dim" hidden>No destination folders available.</p>
+  <div class="dialog-actions">
+    <button class="btn" type="button" id="target-cancel">Cancel</button>
+  </div>
+</dialog>
+
+<footer class="footer mono dim">NODEVA engine <span id="version"></span> · local-first · no cloud</footer>
+<script src="/assets/nodeva.js"></script>
+</body>
+</html>

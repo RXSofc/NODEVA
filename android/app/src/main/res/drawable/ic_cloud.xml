@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NODEVA line icon (Phase 4): sync arrows between two roots, 1.7dp stroke. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000"
+        android:strokeColor="#9AA0A3" android:strokeWidth="1.7"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M4,7 L16,7 M13,4 L16,7 L13,10 M20,17 L8,17 M11,14 L8,17 L11,20"/>
+</vector>

@@ -1,0 +1,59 @@
+[package]
+name = "nodeva-engine"
+version = "1.0.0-rc.1"
+edition = "2021"
+description = "NODEVA server engine: lightweight self-hosted home server core (Rust)"
+license = "MIT"
+
+[lib]
+name = "nodeva_engine"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "nodeva-engine"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+# Phase 5 trim: "macros" and "signal" removed (grep-verified unused;
+# runtime is built manually, no #[tokio::main], no tokio::signal).
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "fs", "io-util"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+argon2 = "0.5"
+rand = "0.8"
+futures-util = "0.3"
+tokio-util = { version = "0.7", features = ["io"] }
+# Phase 6: manual hyper serve loop (header-read timeout, connection
+# bound at accept time, TLS listener) instead of axum::serve, which
+# exposes no header timeout / timer configuration. hyper + hyper-util
+# + tower-service were already in the tree transitively via axum.
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", default-features = false, features = ["tokio", "server", "http1", "service"] }
+tower-service = "0.3"
+# Phase 6 opt-in HTTPS: rustls (ring provider, TLS 1.2+1.3) +
+# tokio-rustls accept loop; rcgen generates the local self-signed
+# certificate once (stored in the private data dir); rustls-pemfile
+# parses it back on later starts. No custom crypto anywhere.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+rustls-pemfile = "2"
+
+[target.'cfg(unix)'.dependencies]
+# Already in the tree transitively; direct use is statvfs free-space
+# checks for sync destinations (cloud::backend).
+libc = "0.2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+libc = "0.2"

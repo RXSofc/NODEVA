@@ -1,0 +1,26 @@
+# Signing secrets — never commit
+*.keystore
+*.jks
+*credentials*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build artifacts
+/build/
+engine/target/
+*.apk
+*.aab
+*.dex
+*.class
+*.so
+*.o
+
+# Local / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
+local.properties

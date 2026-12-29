@@ -1,0 +1,101 @@
+{
+  "label": "lite",
+  "environment": "VM (not a phone): loopback, page cache warm",
+  "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "binary": "/home/hatch/workspace/nodeva/engine/target/release/nodeva-engine",
+  "binary_bytes": 1838424,
+  "extra_args": [
+    "--lite-mode"
+  ],
+  "unix_time": 1798474712,
+  "startup_to_health_ms": [
+    60.74,
+    59.26,
+    64.52
+  ],
+  "main_startup_ms": 58.41,
+  "idle": {
+    "rss_bytes": 24231936,
+    "threads": 4,
+    "open_fds": 10,
+    "cpu_secs": 0.1
+  },
+  "diagnostics_http_status": 200,
+  "diagnostics_idle": {
+    "active_connections": 1,
+    "active_services": [
+      "file_server",
+      "websites",
+      "media",
+      "api",
+      "cloud",
+      "dashboard"
+    ],
+    "active_transfers": 0,
+    "cache": {
+      "thumbnail_bytes": 0,
+      "thumbnail_items": 0,
+      "thumbnail_max_bytes": 2097152
+    },
+    "diagnostics_interval_secs": 0,
+    "effective": {
+      "max_concurrent_transfers": 2,
+      "transfer_buffer_bytes": 65536,
+      "worker_threads": 1
+    },
+    "engine_state": "running",
+    "lite_mode": true,
+    "log_level": "warn",
+    "max_blocking_threads": 4,
+    "measured_vs_estimate": "thread_count/open_fds/rss_bytes measured from /proc/self (null when unavailable); counts are live engine counters; per-service RAM is not measurable in one shared process and is not estimated",
+    "open_fds": 12,
+    "rss_bytes": 24236032,
+    "sync_queue": 0,
+    "sync_scheduler_delayed": false,
+    "thermal_level": 0,
+    "thread_count": 4,
+    "thumbnails_effective_enabled": false,
+    "uptime_secs": 1,
+    "version": "0.5.0"
+  },
+  "download": {
+    "bytes": 2147483648,
+    "secs": 1.2082,
+    "mib_per_sec": 1695.03,
+    "peak": {
+      "rss_bytes": 24862720,
+      "threads": 5,
+      "open_fds": 12
+    },
+    "cpu_secs_delta": 1.13,
+    "reps": 8
+  },
+  "after_download": {
+    "rss_bytes": 24862720,
+    "threads": 5,
+    "open_fds": 10,
+    "cpu_secs": 1.23
+  },
+  "concurrent_download": {
+    "streams": 4,
+    "bytes": 536870912,
+    "rejected": 2,
+    "secs": 0.2265,
+    "mib_per_sec": 2260.5,
+    "cpu_secs_delta": 0.23,
+    "after": {
+      "rss_bytes": 25100288,
+      "threads": 7,
+      "open_fds": 10,
+      "cpu_secs": 1.46
+    }
+  },
+  "final": {
+    "rss_bytes": 25100288,
+    "threads": 7,
+    "open_fds": 10,
+    "cpu_secs": 1.46
+  }
+}
